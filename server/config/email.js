@@ -52,12 +52,60 @@ const getTransporter = () => {
     });
 };
 
+
+const FROM_NAME = "Sewaam Foundation";
+
+/**
+ * Send mail via Brevo's HTTPS API when BREVO_API_KEY is set (Railway blocks
+ * outbound SMTP); otherwise fall back to SMTP.
+ */
+const deliverMail = async ({ to, subject, text, html, attachments }) => {
+    const apiKey = (process.env.BREVO_API_KEY || "").trim();
+    if (!apiKey) {
+        const user = process.env.SMTP_USER || "deepeshanjana5@gmail.com";
+        return getTransporter().sendMail({
+            from: `"${FROM_NAME}" <${user}>`,
+            to,
+            subject,
+            text,
+            html,
+            attachments,
+        });
+    }
+
+    const senderEmail = (process.env.BREVO_SENDER_EMAIL || process.env.SMTP_USER || "").trim();
+    if (!senderEmail) throw new Error("BREVO_SENDER_EMAIL is not set");
+
+    const payload = {
+        sender: { name: FROM_NAME, email: senderEmail },
+        to: [{ email: to }],
+        subject,
+        textContent: text,
+        htmlContent: html,
+    };
+    if (attachments && attachments.length) {
+        payload.attachment = attachments.map((a) => ({
+            name: a.filename,
+            content: Buffer.from(a.content).toString("base64"),
+        }));
+    }
+
+    const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`Brevo ${res.status}: ${body.message || res.statusText}`);
+    return { messageId: body.messageId };
+};
+
 /**
  * Send 6-digit OTP verification email.
  */
 const sendOtpEmail = async (toEmail, otp, purpose = "Your OTP") => {
     try {
-        const transporter = getTransporter();
         const cleanCode = String(otp || "").trim();
         const otpDigits = cleanCode
             .padEnd(6, " ")
@@ -99,8 +147,7 @@ const sendOtpEmail = async (toEmail, otp, purpose = "Your OTP") => {
             footerNote: "If you did not request this verification code, you can safely ignore this email.",
         });
 
-        const info = await transporter.sendMail({
-            from: `"Sewaam Foundation" <${process.env.SMTP_USER || "deepeshanjana5@gmail.com"}>`,
+        const info = await deliverMail({
             to: toEmail,
             subject: `${cleanCode} is your Sewaam Foundation verification code`,
             text: `Your Sewaam Foundation verification code for ${purpose} is: ${cleanCode}. It is valid for 10 minutes.`,
@@ -124,7 +171,6 @@ const sendDonationThankYouEmail = async (donationData) => {
         const toEmail = String(donationData?.email || "").trim().toLowerCase();
         if (!toEmail) return { success: false, error: "Donor email missing." };
 
-        const transporter = getTransporter();
         const donorName = String(donationData.donorName || donationData.name || "Valued Donor").trim();
         const amt = Number(donationData.amount) || 0;
         const fmtAmt = new Intl.NumberFormat("en-IN").format(amt);
@@ -181,8 +227,7 @@ const sendDonationThankYouEmail = async (donationData) => {
             footerNote: "Warm regards, Sewaam Foundation &bull; Tax@Sewaam.Com &bull; +91 96445 15186",
         });
 
-        const info = await transporter.sendMail({
-            from: `"Sewaam Foundation" <${process.env.SMTP_USER || "deepeshanjana5@gmail.com"}>`,
+        const info = await deliverMail({
             to: toEmail,
             subject: `Thank you, ${donorName}! Your payment of INR ${fmtAmt} is successful`,
             text: `Thank you, ${donorName}! Your payment of INR ${fmtAmt} towards ${campaignTitle} (Receipt: ${receiptNo}) is successful. Your 80G certificate PDF is attached.`,
