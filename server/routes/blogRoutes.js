@@ -7,12 +7,13 @@ const {
     updateBlog,
     deleteBlog,
 } = require("../controllers/blogController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 router.get("/", getBlogs);
 router.get("/:id", getBlogByIdOrSlug);
-router.post("/", createBlog);
-router.put("/:id", updateBlog);
-router.delete("/:id", deleteBlog);
+router.post("/", protectAdmin, createBlog);
+router.put("/:id", protectAdmin, updateBlog);
+router.delete("/:id", protectAdmin, deleteBlog);
 
 module.exports = router;
 

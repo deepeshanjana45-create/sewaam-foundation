@@ -6,7 +6,7 @@ const Otp = require("../models/Otp");
 const { sendOtpEmail } = require("../config/email");
 
 const signToken = (id) =>
-    jwt.sign({ id }, process.env.JWT_SECRET || "sewaam_secret_key", { expiresIn: "30d" });
+    jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" });
 
 // POST /api/auth/send-otp (User/Donor Email OTP)
 const sendUserOtp = async (req, res) => {
@@ -32,20 +32,18 @@ const sendUserOtp = async (req, res) => {
         }
 
         const existingUser = await User.findOne({ email: cleanEmail }).maxTimeMS(6000);
-        if (mode === "signup") {
-            if (existingUser) {
-                clearTimeout(safetyTimer);
-                return res.status(409).json({
-                    success: false,
-                    message: "An account with this email already exists. Please Login instead.",
-                });
-            }
-        } else if (!existingUser) {
+        // Generic response regardless of account existence to prevent email enumeration.
+        const enumGuard = () => {
             clearTimeout(safetyTimer);
-            return res.status(404).json({
+            return res.status(400).json({
                 success: false,
-                message: "No account found with this email. Please Sign Up first.",
+                message: "We couldn't send a code to this email. Please check your details and try again.",
             });
+        };
+        if (mode === "signup") {
+            if (existingUser) return enumGuard();
+        } else if (!existingUser) {
+            return enumGuard();
         }
 
         const otp = Math.floor(100000 + Math.random() * 900000).toString();

@@ -9,14 +9,15 @@ const {
     updateGalleryItem,
     deleteGalleryItem,
 } = require("../controllers/galleryController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 // Public routes
 router.get("/", getGalleryItems);
 router.get("/:id", getGalleryItemById);
 
-// Admin routes: protect with authentication before deployment
-router.post("/", createGalleryItem);
-router.put("/:id", updateGalleryItem);
-router.delete("/:id", deleteGalleryItem);
+// Admin routes
+router.post("/", protectAdmin, createGalleryItem);
+router.put("/:id", protectAdmin, updateGalleryItem);
+router.delete("/:id", protectAdmin, deleteGalleryItem);
 
 module.exports = router;

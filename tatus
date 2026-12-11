@@ -1,0 +1,20 @@
+* [33m4f7d7ec[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m trigger redeploy
+* [33ma591ff9[m About page single-image layout, email redesign, admin login Mantine UI
+* [33m43108f4[m Fix: hero social proof avatars proper circle shape
+* [33m9de1457[m Fix: hero social proof avatars use colored initials instead of wrong images
+* [33m4e683c2[m Hero slider: add Give Monthly button and social proof row with avatars/stars
+* [33mbedf821[m Fix: want80G now strictly uses checkbox value, not panNumber presence
+* [33mdfc077a[m Fix: review modal only opens on button click, not auto-popup; fix 80G subnote
+* [33m686e050[m Remove floating donate FAB button
+* [33m5b0ebfa[m Fix: only attach 80G PDF in email when donor selected want80G
+* [33m3a8a982[m Add Admin Panel link in profile dropdown for admin emails only
+* [33m6594532[m Security: move admin to secret /sewaam-mgmt URL, /admin shows 404
+* [33m79610c9[m Fix: hide campaign scroll arrows on desktop, show only on mobile
+* [33m3e826ae[m Fix: hide mobile login button on desktop; add FAB on campaign showcase card
+* [33mbd073c2[m Add donate FAB on story slider image only
+* [33m4262524[m Add floating Donate Now FAB (fixed bottom-right, appears after scroll)
+* [33m99312f5[m Mobile layout fixes: button order, arrow overlays, stories image order
+* [33me50150a[m Mobile: add Login/Sign Up and account section to mobile menu
+* [33mdfcfdc4[m Fix: View Campaign button redirects to all campaigns page
+* [33ma5ccd11[m Mobile: show story image above text in Our Stories section
+* [33mfffd842[m Mobile: show campaign image card above text on small screens

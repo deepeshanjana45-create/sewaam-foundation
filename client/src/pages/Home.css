@@ -76,6 +76,11 @@
     transition: transform 0.2s ease, filter 0.2s ease;
 }
 
+.impact-counters {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
 .floating-stat-item:hover .dynamic-stat-number {
     transform: scale(1.08);
     filter: drop-shadow(0 4px 8px rgba(251, 191, 36, 0.5));
@@ -822,7 +827,7 @@
 
     /* Hide arrows from header on mobile — they move to card overlay */
     .campaigns-nav-circle {
-        display: none;
+        display: none !important;
     }
 
     /* Wrapper around the cards track needs relative positioning */

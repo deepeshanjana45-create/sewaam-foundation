@@ -7,9 +7,12 @@ const Payment = require("../models/Payment");
 const Campaign = require("../models/Campaign");
 const { sendDonationThankYouEmail } = require("../config/email");
 
+if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+    console.error("[Payment] ❌ RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set.");
+}
 const razorpay = new Razorpay({
-    key_id:    process.env.RAZORPAY_KEY_ID     || "rzp_test_Tt2ZsTQ6a358Z2",
-    key_secret: process.env.RAZORPAY_KEY_SECRET || "J81lBGU1GHAB7T07n6VcGfGS",
+    key_id:    process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
 });
 
 // POST /api/payments/create-order
@@ -77,7 +80,7 @@ const createOrder = async (req, res) => {
             success: true,
             order,                               // contains order.id, order.amount, order.currency
             donationId: donation._id,
-            keyId: process.env.RAZORPAY_KEY_ID || "rzp_test_Tt2ZsTQ6a358Z2",
+            keyId: process.env.RAZORPAY_KEY_ID,
         });
 
     } catch (error) {
@@ -98,20 +101,33 @@ const verifyPayment = async (req, res) => {
             return res.status(400).json({ success: false, message: "Payment verification details are missing." });
         }
 
-        // Verify signature
-        const secret = process.env.RAZORPAY_KEY_SECRET || "J81lBGU1GHAB7T07n6VcGfGS";
+        // Verify signature (constant-time comparison)
+        const secret = process.env.RAZORPAY_KEY_SECRET;
+        if (!secret) {
+            console.error("[Payment] ❌ RAZORPAY_KEY_SECRET is not configured.");
+            return res.status(500).json({ success: false, message: "Payment gateway not configured." });
+        }
         const generated = crypto
             .createHmac("sha256", secret)
             .update(`${razorpay_order_id}|${razorpay_payment_id}`)
             .digest("hex");
 
-        if (generated !== razorpay_signature) {
+        const genBuf = Buffer.from(generated, "hex");
+        const sigBuf = Buffer.from(String(razorpay_signature), "hex");
+        const sigValid = genBuf.length === sigBuf.length && crypto.timingSafeEqual(genBuf, sigBuf);
+
+        if (!sigValid) {
             return res.status(400).json({ success: false, message: "Invalid payment signature." });
         }
 
         // Update Payment record
         const payment = await Payment.findOne({ razorpayOrderId: razorpay_order_id });
         if (payment) {
+            // Idempotency — if this order was already verified, don't double-count
+            // campaign totals or resend receipts on a repeated call.
+            if (payment.status === "Successful") {
+                return res.status(200).json({ success: true, message: "Payment already verified." });
+            }
             payment.razorpayPaymentId = razorpay_payment_id;
             payment.razorpaySignature = razorpay_signature;
             payment.status = "Successful";

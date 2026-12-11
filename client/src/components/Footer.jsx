@@ -119,16 +119,27 @@ export default function Footer() {
                 <div className="footer-col contact-col">
                     <h4 className="footer-heading">Get in Touch</h4>
                     <p className="footer-contact-item">
-                        <span className="footer-contact-icon">📍</span>
-                        73 Ganesh Ganj, Bada Ganpati, Indore.
+                        <a
+                            href="https://www.google.com/maps/search/?api=1&query=73+Ganesh+Ganj,+Bada+Ganpati,+Indore"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="footer-contact-link"
+                        >
+                            <span className="footer-contact-icon">📍</span>
+                            73 Ganesh Ganj, Bada Ganpati, Indore.
+                        </a>
                     </p>
                     <p className="footer-contact-item">
-                        <span className="footer-contact-icon">✉️</span>
-                        Support@Sewaam.Com
+                        <a href="mailto:Support@Sewaam.Com" className="footer-contact-link">
+                            <span className="footer-contact-icon">✉️</span>
+                            Support@Sewaam.Com
+                        </a>
                     </p>
                     <p className="footer-contact-item">
-                        <span className="footer-contact-icon">📞</span>
-                        +91 96445 15186
+                        <a href="tel:+919644515188" className="footer-contact-link">
+                            <span className="footer-contact-icon">📞</span>
+                            +91 96445 15188
+                        </a>
                     </p>
 
                     <Link to="/campaigns" className="footer-donate-pill">

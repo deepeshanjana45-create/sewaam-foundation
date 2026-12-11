@@ -22,9 +22,7 @@ import OtpInput from "../components/OtpInput";
 import "./AdminLogin.css";
 
 const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || "deepeshanjana61@gmail.com";
-const ADMIN_PASS = import.meta.env.VITE_ADMIN_PASS || "sewaam@2026";
 const ADMIN_EMAIL_2 = import.meta.env.VITE_ADMIN_EMAIL_2 || "";
-const ADMIN_PASS_2 = import.meta.env.VITE_ADMIN_PASS_2 || "";
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export default function AdminLogin() {
@@ -214,20 +212,6 @@ export default function AdminLogin() {
         const enteredPass = password.trim();
 
         if (roleMode === "super_admin") {
-            const isMaster1 = (enteredEmail === ADMIN_EMAIL.toLowerCase() || enteredEmail === "admin") && enteredPass === ADMIN_PASS;
-            const isAdmin2 = ADMIN_EMAIL_2 && (enteredEmail === ADMIN_EMAIL_2.toLowerCase() || enteredEmail === "admin2") && enteredPass === ADMIN_PASS_2;
-
-            if (isMaster1 || isAdmin2) {
-                sessionStorage.setItem("admin_auth", "true");
-                sessionStorage.setItem("admin_role", "super_admin");
-                sessionStorage.setItem("admin_name", "Super Admin");
-                sessionStorage.setItem("admin_email", enteredEmail);
-                sessionStorage.setItem("admin_permissions", JSON.stringify(["all"]));
-                navigate("/sewaam-mgmt/dashboard", { replace: true });
-                setLoading(false);
-                return;
-            }
-
             try {
                 const res = await fetch(`${BASE_URL}/admin/login`, {
                     method: "POST",
@@ -237,6 +221,7 @@ export default function AdminLogin() {
                 const data = await res.json();
                 if (data.success && data.role === "super_admin") {
                     sessionStorage.setItem("admin_auth", "true");
+                    if (data.token) sessionStorage.setItem("admin_token", data.token);
                     sessionStorage.setItem("admin_role", "super_admin");
                     sessionStorage.setItem("admin_name", data.name || "Super Admin");
                     sessionStorage.setItem("admin_email", data.email || enteredEmail);
@@ -252,28 +237,7 @@ export default function AdminLogin() {
             return;
         }
 
-        // Staff password check
-        const localStaff = JSON.parse(localStorage.getItem("sewaam_staff_admins") || "[]");
-        const foundStaff = localStaff.find(
-            (s) => s.email.toLowerCase() === enteredEmail && s.password === enteredPass
-        );
-
-        if (foundStaff) {
-            if (foundStaff.isActive === false) {
-                setError("This staff account has been deactivated.");
-                setLoading(false);
-                return;
-            }
-            sessionStorage.setItem("admin_auth", "true");
-            sessionStorage.setItem("admin_role", "staff_admin");
-            sessionStorage.setItem("admin_name", foundStaff.name);
-            sessionStorage.setItem("admin_email", foundStaff.email);
-            sessionStorage.setItem("admin_permissions", JSON.stringify(foundStaff.permissions || []));
-            navigate("/sewaam-mgmt/dashboard", { replace: true });
-            setLoading(false);
-            return;
-        }
-
+        // Staff password — verified by the server only.
         try {
             const res = await fetch(`${BASE_URL}/admin/login`, {
                 method: "POST",

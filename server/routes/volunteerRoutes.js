@@ -9,14 +9,15 @@ const {
     updateVolunteerStatus,
     deleteVolunteer,
 } = require("../controllers/volunteerController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 // Public: submit an application
 router.post("/", createVolunteer);
 
-// Admin: protect these routes with authentication before deployment
-router.get("/", getAllVolunteers);
-router.get("/:id", getVolunteerById);
-router.patch("/:id/status", updateVolunteerStatus);
-router.delete("/:id", deleteVolunteer);
+// Admin: list, view, update and remove applications
+router.get("/", protectAdmin, getAllVolunteers);
+router.get("/:id", protectAdmin, getVolunteerById);
+router.patch("/:id/status", protectAdmin, updateVolunteerStatus);
+router.delete("/:id", protectAdmin, deleteVolunteer);
 
 module.exports = router;

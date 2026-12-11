@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PageHeroBanner from "../components/PageHeroBanner";
+import { submitContact } from "../services/api";
 import "./Contact.css";
 
 export default function Contact() {
@@ -8,13 +9,25 @@ export default function Contact() {
 
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Opens WhatsApp with the message prefilled
+
+        // Save to the backend so the message appears in the admin "Contacts" panel.
+        try {
+            await submitContact({
+                name: form.name.trim(),
+                email: form.email.trim(),
+                phone: form.phone.trim(),
+                subject: "Website Contact Form",
+                message: form.message.trim(),
+            });
+        } catch (_) { }
+
+        // Also open WhatsApp with the message prefilled.
         const text = encodeURIComponent(
             `Hi Sewaam Foundation!\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nMessage: ${form.message}`
         );
-        window.open(`https://wa.me/919644515186?text=${text}`, "_blank");
+        window.open(`https://wa.me/919644515188?text=${text}`, "_blank");
         setSent(true);
         setForm({ name: "", email: "", phone: "", message: "" });
         setTimeout(() => setSent(false), 4000);
@@ -33,7 +46,7 @@ export default function Contact() {
 
                     {/* WhatsApp */}
                     <a
-                        href="https://wa.me/919644515186"
+                        href="https://wa.me/919644515188"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="ct-info-card ct-info-card--wa"

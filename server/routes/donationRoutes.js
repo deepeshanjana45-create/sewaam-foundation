@@ -8,13 +8,14 @@ const {
     getDonationById,
     updateDonation,
 } = require("../controllers/donationController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 // Public route: recent verified donations for the website popup
 router.get("/recent", getRecentDonations);
 
-// Admin routes: protect with authentication before deployment
-router.get("/", getAllDonations);
-router.get("/:id", getDonationById);
-router.put("/:id", updateDonation);
+// Admin routes
+router.get("/", protectAdmin, getAllDonations);
+router.get("/:id", protectAdmin, getDonationById);
+router.put("/:id", protectAdmin, updateDonation);
 
 module.exports = router;

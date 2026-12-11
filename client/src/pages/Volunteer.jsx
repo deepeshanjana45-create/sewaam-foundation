@@ -187,6 +187,18 @@ export default function Volunteer() {
                                 </div>
 
                                 <div className="vol-field">
+                                    <label className="vol-label">Email Address <span className="vol-req">*</span></label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        className="vol-input"
+                                        placeholder="E.g. akash@example.com"
+                                        value={form.email}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+
+                                <div className="vol-field">
                                     <label className="vol-label">WhatsApp Number <span className="vol-req">*</span></label>
                                     <input
                                         type="tel"

@@ -8,12 +8,17 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 async function api(path, opts = {}) {
     const res = await fetch(`${BASE_URL}${path}`, {
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...adminAuthHeader() },
         ...opts,
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || "Request failed");
     return data;
+}
+
+function adminAuthHeader() {
+    const token = sessionStorage.getItem("admin_token");
+    return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 // Upload a base64 image to Cloudinary via our backend
@@ -24,7 +29,7 @@ async function uploadToCloudinary(base64, folder = "sewaam/campaigns") {
     try {
         const res = await fetch(`${BASE_URL}/upload`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...adminAuthHeader() },
             body: JSON.stringify({ data: base64, folder }),
         });
         const result = await res.json();
@@ -268,6 +273,7 @@ export default function AdminDashboard() {
 
     const handleLogout = () => {
         sessionStorage.removeItem("admin_auth");
+        sessionStorage.removeItem("admin_token");
         sessionStorage.removeItem("admin_role");
         sessionStorage.removeItem("admin_name");
         sessionStorage.removeItem("admin_email");
@@ -892,7 +898,7 @@ function HeroSliderPanel() {
             setMsg({ type: "info", text: "Saving slides..." });
             const res = await fetch(`${BASE_URL}/hero-slides`, {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...adminAuthHeader() },
                 body: JSON.stringify({ slides: uploaded }),
             });
             const data = await res.json();
@@ -1227,7 +1233,7 @@ function StorySlidesPanel() {
             setMsg({ type: "info", text: "Saving Our Stories slider..." });
             const res = await fetch(`${BASE_URL}/story-slides`, {
                 method: "PUT",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...adminAuthHeader() },
                 body: JSON.stringify({ slides: uploaded }),
             });
             const data = await res.json();
@@ -4214,7 +4220,7 @@ function StaffAccessPanel() {
     const loadStaff = async () => {
         setLoading(true);
         try {
-            const res = await fetch(`${BASE_URL}/admin/staff`);
+            const res = await fetch(`${BASE_URL}/admin/staff`, { headers: { ...adminAuthHeader() } });
             const data = await res.json();
             if (data.success && Array.isArray(data.data) && data.data.length > 0) {
                 setStaffList(data.data);
@@ -4317,7 +4323,7 @@ function StaffAccessPanel() {
             const method = editId ? "PUT" : "POST";
             await fetch(url, {
                 method,
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "application/json", ...adminAuthHeader() },
                 body: JSON.stringify({
                     name: cleanName,
                     email: cleanEmail,
@@ -4360,7 +4366,7 @@ function StaffAccessPanel() {
         window.dispatchEvent(new Event("sewaam_staff_updated"));
 
         try {
-            await fetch(`${BASE_URL}/admin/staff/${id}`, { method: "DELETE" });
+            await fetch(`${BASE_URL}/admin/staff/${id}`, { method: "DELETE", headers: { ...adminAuthHeader() } });
         } catch (e) {
             console.warn("Delete staff API failed, updating local:", e);
         }

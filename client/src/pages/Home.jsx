@@ -1106,6 +1106,7 @@ export default function Home() {
                         <div className="campaigns-header-side">
                             <Group gap={10} align="center">
                                 <ActionIcon
+                                    className="campaigns-nav-circle"
                                     variant="default"
                                     size={40}
                                     radius="xl"
@@ -1115,6 +1116,7 @@ export default function Home() {
                                     <IconChevronLeft size={18} />
                                 </ActionIcon>
                                 <ActionIcon
+                                    className="campaigns-nav-circle"
                                     variant="default"
                                     size={40}
                                     radius="xl"
@@ -1233,26 +1235,33 @@ export default function Home() {
                     {[
                         {
                             icon: <IconBrandInstagram size={26} />,
-                            num: "61.8K+",
+                            target: 61.8,
+                            decimals: 1,
+                            isK: true,
+                            suffix: "+",
                             label: "Instagram",
                             active: true,
                         },
                         {
                             icon: <IconToolsKitchen2 size={26} />,
-                            num: "3,600+",
+                            target: 3600,
+                            suffix: "+",
                             label: "Meals Distributed",
                         },
                         {
                             icon: <IconHeart size={26} />,
-                            num: "2,000+",
+                            target: 2000,
+                            suffix: "+",
                             label: "Active Donors",
                         },
                         {
                             icon: <IconBrandFacebook size={26} />,
-                            num: "24K+",
+                            target: 24,
+                            isK: true,
+                            suffix: "+",
                             label: "Facebook",
                         },
-                    ].map(({ icon, num, label, active }) => (
+                    ].map(({ icon, target, decimals, isK, suffix, label, active }) => (
                         <Paper
                             key={label}
                             radius="xl"
@@ -1297,7 +1306,14 @@ export default function Home() {
                                 c="white"
                                 style={{ fontSize: "clamp(24px, 3.5vw, 36px)", lineHeight: 1.1 }}
                             >
-                                {num}
+                                <DynamicStatNumber
+                                    target={target}
+                                    suffix={suffix}
+                                    isK={isK}
+                                    decimals={decimals || 0}
+                                    duration={1800}
+                                    className="impact-counters"
+                                />
                             </Text>
                             <Text
                                 size="xs"

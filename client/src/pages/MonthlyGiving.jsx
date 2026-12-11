@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Badge, Paper, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { IconReceipt2, IconShieldLock, IconBellRinging, IconBuildingBank } from "@tabler/icons-react";
 import { getCampaigns, createOrder, verifyPayment, recordLocalDonation } from "../services/api";
 import CtaBanner from "../components/CtaBanner";
 import "./MonthlyGiving.css";
@@ -22,44 +24,24 @@ const pillars = [
 
 const WHY_DONATE_CARDS = [
     {
+        icon: IconReceipt2,
         title: "80G Tax Benefits",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2l2.4 2.4 3.4-.5.5 3.4L21 9.6l-1.5 3 1.5 3-2.7 2.3-.5 3.4-3.4-.5L12 22l-2.4-2.4-3.4.5-.5-3.4L3 14.4l1.5-3L3 8.4l2.7-2.3.5-3.4 3.4.5L12 2z" />
-                <polyline points="9 12 11 14 15 10" />
-            </svg>
-        ),
+        desc: "Receive an instant tax-deductible receipt for every donation.",
     },
     {
+        icon: IconShieldLock,
         title: "Secure Payment Gateways",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="4" y="11" width="16" height="10" rx="2" />
-                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                <circle cx="12" cy="16" r="1" fill="currentColor" />
-            </svg>
-        ),
+        desc: "Bank-grade encryption via Razorpay — UPI, cards & net banking.",
     },
     {
+        icon: IconBellRinging,
         title: "Regular Donor Updates",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-        ),
+        desc: "Timely impact reports showing exactly where your support goes.",
     },
     {
+        icon: IconBuildingBank,
         title: "Verified NGO Transparency",
-        icon: (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="3" y1="21" x2="21" y2="21" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-                <polyline points="5 6 12 3 19 6" />
-                <line x1="6" y1="10" x2="6" y2="21" />
-                <line x1="12" y1="10" x2="12" y2="21" />
-                <line x1="18" y1="10" x2="18" y2="21" />
-            </svg>
-        ),
+        desc: "A registered NGO with fully audited, accountable finances.",
     },
 ];
 
@@ -374,17 +356,56 @@ export default function MonthlyGiving() {
             {/* ══ WHY DONATE TO SEWAAM FOUNDATION ══ */}
             <section className="mg-why-donate-section">
                 <div className="mg-container">
-                    <h2 className="mg-why-donate-title">Why Donate to Sewaam Foundation</h2>
-                    <div className="mg-why-donate-grid">
-                        {WHY_DONATE_CARDS.map((card) => (
-                            <div key={card.title} className="mg-why-donate-card">
-                                <div className="mg-wd-halo" aria-hidden="true">
-                                    <div className="mg-wd-circle">{card.icon}</div>
-                                </div>
-                                <h3 className="mg-wd-label">{card.title}</h3>
-                            </div>
+                    <Badge
+                        variant="light"
+                        color="green"
+                        size="lg"
+                        radius="xl"
+                        mb="md"
+                        styles={{ root: { textTransform: "uppercase", letterSpacing: "1.4px", fontWeight: 700 } }}
+                    >
+                        Our Promise
+                    </Badge>
+                    <Title
+                        order={2}
+                        className="mg-why-donate-title"
+                        ta="center"
+                    >
+                        Why Donate to Sewaam Foundation
+                    </Title>
+                    <SimpleGrid
+                        cols={{ base: 1, xs: 2, md: 4 }}
+                        spacing="lg"
+                        className="mg-why-donate-grid"
+                    >
+                        {WHY_DONATE_CARDS.map(({ icon: Icon, title, desc }) => (
+                            <Paper
+                                key={title}
+                                className="mg-why-donate-card"
+                                radius="lg"
+                                p="xl"
+                                withBorder
+                            >
+                                <ThemeIcon
+                                    size={72}
+                                    radius="xl"
+                                    variant="gradient"
+                                    gradient={{ from: "green.6", to: "teal.5", deg: 135 }}
+                                    className="mg-wd-icon"
+                                >
+                                    <Icon size={34} stroke={1.7} />
+                                </ThemeIcon>
+                                <Stack gap={6} align="center">
+                                    <Text fw={700} size="md" c="dark.8" ta="center" style={{ lineHeight: 1.35 }}>
+                                        {title}
+                                    </Text>
+                                    <Text size="sm" c="dimmed" ta="center" style={{ lineHeight: 1.5 }}>
+                                        {desc}
+                                    </Text>
+                                </Stack>
+                            </Paper>
                         ))}
-                    </div>
+                    </SimpleGrid>
                 </div>
             </section>
 

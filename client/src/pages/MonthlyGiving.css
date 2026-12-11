@@ -589,6 +589,9 @@
 .mg-why-donate-section {
     padding: 72px 32px;
     background: #f8fefa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .mg-why-donate-title {
@@ -602,11 +605,7 @@
 }
 
 .mg-why-donate-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-    max-width: 1120px;
-    margin: 0 auto;
+    width: 100%;
 }
 
 .mg-why-donate-card {
@@ -618,9 +617,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     text-align: center;
-    gap: 20px;
+    gap: 18px;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -628,36 +627,6 @@
     transform: translateY(-4px);
     border-color: #bbf7d0;
     box-shadow: 0 12px 28px rgba(21, 128, 61, 0.09);
-}
-
-.mg-wd-halo {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: #d2e7db;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mg-wd-circle {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #2e7d52;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mg-wd-label {
-    margin: 0;
-    font-family: 'DM Sans', 'Inter', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    color: #1e293b;
-    line-height: 1.4;
 }
 
 /* ══ RESPONSIVE ══════════════════════════════════════════════ */
@@ -671,7 +640,6 @@
     }
 
     .mg-hero-title { font-size: 38px; }
-    .mg-why-donate-grid { grid-template-columns: repeat(2, 1fr); }
     .mg-why-donate-section { padding: 60px 24px; }
 }
 
@@ -685,12 +653,7 @@
     .mg-pillar:nth-child(2) { border-bottom: 1.5px solid #e8e8e8; }
     .mg-amount-grid { grid-template-columns: repeat(2, 1fr); }
     .mg-row { grid-template-columns: 1fr; }
-    .mg-why-donate-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .mg-why-donate-section { padding: 48px 16px; }
     .mg-why-donate-title { font-size: 26px; }
     .mg-why-donate-card { padding: 28px 16px; gap: 16px; }
-    .mg-wd-halo { width: 60px; height: 60px; }
-    .mg-wd-circle { width: 46px; height: 46px; }
-    .mg-wd-circle svg { width: 20px; height: 20px; }
-    .mg-wd-label { font-size: 14px; }
 }

@@ -10,15 +10,15 @@ const {
     updateCampaign,
     deleteCampaign,
 } = require("../controllers/campaignController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 // Public routes
 router.get("/", getCampaigns);
 router.get("/:id", getCampaignById);
 
 // Admin routes
-// IMPORTANT: Add admin authentication middleware before deployment.
-router.post("/", createCampaign);
-router.put("/:id", updateCampaign);
-router.delete("/:id", deleteCampaign);
+router.post("/", protectAdmin, createCampaign);
+router.put("/:id", protectAdmin, updateCampaign);
+router.delete("/:id", protectAdmin, deleteCampaign);
 
 module.exports = router;

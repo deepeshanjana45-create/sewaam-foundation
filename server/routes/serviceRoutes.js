@@ -9,13 +9,14 @@ const {
     updateService,
     deleteService,
 } = require("../controllers/serviceController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 router.get("/", getServices);
 router.get("/:id", getServiceById);
 
-// Add admin authentication middleware before deployment
-router.post("/", createService);
-router.put("/:id", updateService);
-router.delete("/:id", deleteService);
+// Admin routes
+router.post("/", protectAdmin, createService);
+router.put("/:id", protectAdmin, updateService);
+router.delete("/:id", protectAdmin, deleteService);
 
 module.exports = router;

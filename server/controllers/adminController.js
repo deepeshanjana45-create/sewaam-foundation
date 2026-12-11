@@ -1,10 +1,18 @@
 const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 const AdminUser = require("../models/AdminUser");
 const Otp = require("../models/Otp");
 const { sendOtpEmail } = require("../config/email");
 
+const JWT_SECRET = process.env.JWT_SECRET;
+const ADMIN_TOKEN_TTL = "12h";
+
+// Issues a signed admin JWT so the client can authenticate admin-only APIs.
+const signAdminToken = (payload) =>
+    jwt.sign({ admin: true, ...payload }, JWT_SECRET, { expiresIn: ADMIN_TOKEN_TTL });
+
 const MASTER_EMAIL = (process.env.ADMIN_EMAIL || "deepeshanjana61@gmail.com").toLowerCase();
-const MASTER_PASS = process.env.ADMIN_PASS || "sewaam@2026";
+const MASTER_PASS = process.env.ADMIN_PASS || "";
 const MASTER_EMAIL_2 = (process.env.ADMIN_EMAIL_2 || "").toLowerCase();
 const MASTER_PASS_2 = process.env.ADMIN_PASS_2 || "";
 const SMTP_USER = (process.env.SMTP_USER || "deepeshanjana5@gmail.com").toLowerCase();
@@ -103,6 +111,7 @@ exports.adminVerifyOtp = async (req, res) => {
                 name: "Super Admin",
                 email: lookupEmail,
                 permissions: ["all"],
+                token: signAdminToken({ id: "super_admin", role: "super_admin", email: lookupEmail }),
             });
         } else {
             const staff = await AdminUser.findOne({ email: cleanEmail });
@@ -112,6 +121,11 @@ exports.adminVerifyOtp = async (req, res) => {
                 name: staff ? staff.name : "Staff Admin",
                 email: cleanEmail,
                 permissions: staff ? staff.permissions : [],
+                token: signAdminToken({
+                    id: staff ? staff._id.toString() : `staff_${cleanEmail}`,
+                    role: "staff_admin",
+                    email: cleanEmail,
+                }),
             });
         }
     } catch (err) {
@@ -143,6 +157,7 @@ exports.adminLogin = async (req, res) => {
                 name: "Super Admin",
                 email: cleanEmail,
                 permissions: ["all"],
+                token: signAdminToken({ id: "super_admin", role: "super_admin", email: cleanEmail }),
             });
         }
 
@@ -167,6 +182,11 @@ exports.adminLogin = async (req, res) => {
             name: staff.name,
             email: staff.email,
             permissions: staff.permissions || [],
+            token: signAdminToken({
+                id: staff._id.toString(),
+                role: staff.role || "staff_admin",
+                email: staff.email,
+            }),
         });
     } catch (err) {
         console.error("Admin login error:", err.message);

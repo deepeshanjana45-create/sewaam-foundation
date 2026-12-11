@@ -9,14 +9,15 @@ const {
     updateContactStatus,
     deleteContact,
 } = require("../controllers/contactController");
+const { protectAdmin } = require("../middlewares/authMiddleware");
 
 // Public: submit a contact form
 router.post("/", createContact);
 
-// Admin routes: add authentication before deployment
-router.get("/", getAllContacts);
-router.get("/:id", getContactById);
-router.patch("/:id/status", updateContactStatus);
-router.delete("/:id", deleteContact);
+// Admin routes
+router.get("/", protectAdmin, getAllContacts);
+router.get("/:id", protectAdmin, getContactById);
+router.patch("/:id/status", protectAdmin, updateContactStatus);
+router.delete("/:id", protectAdmin, deleteContact);
 
 module.exports = router;
