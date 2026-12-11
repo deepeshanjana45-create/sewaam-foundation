@@ -43,7 +43,7 @@ allowedOrigins.push("http://localhost:5173", "http://localhost:3000");
 // Also auto-allow this project's Vercel production + preview deployments.
 const isAllowedOrigin = (origin) =>
     allowedOrigins.includes(origin) ||
-    /^https:\/\/sewaam-foundation-[a-z0-9-]+\.vercel\.app$/i.test(origin);
+    /^https:\/\/(sewaam-foundation|sewa-foundation)-[a-z0-9-]+\.vercel\.app$/i.test(origin);
 
 app.use(cors({
     origin: (origin, cb) => {
