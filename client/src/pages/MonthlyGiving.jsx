@@ -364,8 +364,6 @@ export default function MonthlyGiving() {
                             {loading ? "Processing…" : `Donate ₹${(finalAmount || 0).toLocaleString("en-IN")} Monthly`}
                             {!loading && <span>→</span>}
                         </button>
-
-                        <p className="mg-secure-note">🔒 Secure monthly payment powered by Razorpay</p>
                     </form>
                 </div>
             </section>
