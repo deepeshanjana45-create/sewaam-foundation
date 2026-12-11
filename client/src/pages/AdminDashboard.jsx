@@ -2140,37 +2140,43 @@ function DonationsPanel() {
                 </button>
             </div>
 
-            {/* Clean White KPI Summary Cards */}
+            {/* Professional KPI Summary Cards */}
             <div style={{
                 display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
-                gap: "14px",
-                marginBottom: "18px",
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                gap: "16px",
+                marginBottom: "20px",
             }}>
-                <div style={{ background: "#ffffff", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e5e7eb" }}>
-                    <div style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Total Collected</div>
-                    <div style={{ fontSize: "24px", fontWeight: "800", color: "#15803d", marginTop: "4px" }}>
-                        ₹{totalCollected.toLocaleString("en-IN")}
+                {[
+                    { label: "Total Collected", value: `₹${totalCollected.toLocaleString("en-IN")}`, accent: "#15803d", tint: "#eaf6ef", icon: <><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" /></> },
+                    { label: "Total Records", value: items.length, accent: "#334155", tint: "#f1f5f9", icon: <><line x1="8" y1="6" x2="21" y2="6" /><line x1="8" y1="12" x2="21" y2="12" /><line x1="8" y1="18" x2="21" y2="18" /><line x1="3" y1="6" x2="3.01" y2="6" /><line x1="3" y1="12" x2="3.01" y2="12" /><line x1="3" y1="18" x2="3.01" y2="18" /></> },
+                    { label: "Successful", value: countSuccessful, accent: "#0b6e4f", tint: "#eaf6ef", icon: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></> },
+                    { label: "80G Tax Requests", value: count80G, accent: "#d97706", tint: "#fef4e2", icon: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></> },
+                ].map((card) => (
+                    <div
+                        key={card.label}
+                        style={{
+                            position: "relative",
+                            background: "#ffffff",
+                            padding: "18px 20px",
+                            borderRadius: "14px",
+                            border: "1px solid #e5e7eb",
+                            boxShadow: "0 1px 3px rgba(16, 24, 40, 0.05)",
+                            overflow: "hidden",
+                        }}
+                    >
+                        <span style={{ position: "absolute", top: 0, left: 0, right: 0, height: "4px", background: card.accent }} />
+                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                            <span style={{ width: "38px", height: "38px", borderRadius: "10px", background: card.tint, color: card.accent, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{card.icon}</svg>
+                            </span>
+                            <span style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.05em" }}>{card.label}</span>
+                        </div>
+                        <div style={{ fontSize: "27px", fontWeight: "800", color: card.accent, marginTop: "14px", letterSpacing: "-0.02em", lineHeight: 1 }}>
+                            {card.value}
+                        </div>
                     </div>
-                </div>
-                <div style={{ background: "#ffffff", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e5e7eb" }}>
-                    <div style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Total Records</div>
-                    <div style={{ fontSize: "24px", fontWeight: "800", color: "#1e293b", marginTop: "4px" }}>
-                        {items.length}
-                    </div>
-                </div>
-                <div style={{ background: "#ffffff", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e5e7eb" }}>
-                    <div style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Successful</div>
-                    <div style={{ fontSize: "24px", fontWeight: "800", color: "#15803d", marginTop: "4px" }}>
-                        {countSuccessful}
-                    </div>
-                </div>
-                <div style={{ background: "#ffffff", padding: "16px 20px", borderRadius: "12px", border: "1px solid #e5e7eb" }}>
-                    <div style={{ fontSize: "11.5px", fontWeight: "700", color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>80G Tax Requests</div>
-                    <div style={{ fontSize: "24px", fontWeight: "800", color: "#e09510", marginTop: "4px" }}>
-                        {count80G}
-                    </div>
-                </div>
+                ))}
             </div>
 
             {/* Clean Search and Filter Bar */}

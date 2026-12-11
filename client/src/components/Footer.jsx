@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ActionIcon, Group } from "@mantine/core";
+import { ActionIcon, Group, Paper, Text, Tooltip } from "@mantine/core";
 import {
     IconBrandFacebook,
     IconBrandX,
@@ -143,54 +143,59 @@ export default function Footer() {
                     <span>© {new Date().getFullYear()} Sewaam Foundation. All rights reserved.</span>
 
                     {/* Payment methods */}
-                    <div className="footer-payments">
-                        <span className="footer-payments-label">We accept</span>
+                    <Group className="footer-payments" gap={10} align="center" wrap="wrap">
+                        <Text size="xs" fw={600} c="dimmed">We accept</Text>
 
                         {/* UPI */}
-                        <div className="footer-pay-chip" title="UPI" style={{ background: "white", padding: "5px 12px", borderRadius: "6px", display: "flex", alignItems: "center", gap: "10px", height: "32px" }}>
-                            {/* UPI Text */}
-                            <svg viewBox="0 0 70 30" width="45" height="20" xmlns="http://www.w3.org/2000/svg">
-                                <text x="0" y="22" fontSize="20" fontWeight="900" fill="#737373" fontFamily="Arial, Helvetica, sans-serif" letterSpacing="1.5">UPI</text>
-                            </svg>
-                            
-                            {/* Official UPI Arrow Icon */}
-                            <svg viewBox="0 0 32 32" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
-                                {/* Orange Triangle */}
-                                <path d="M 4 2 L 4 30 L 18 16 Z" fill="#FF6B00"/>
-                                {/* Green Triangle */}
-                                <path d="M 14 8 L 14 24 L 28 16 Z" fill="#0D9B4A"/>
-                            </svg>
-                        </div>
+                        <Tooltip label="UPI" withArrow>
+                            <Paper withBorder radius="md" bg="white" px={10} py={5} style={{ display: "flex", alignItems: "center", gap: "6px", height: "32px" }}>
+                                <svg viewBox="0 0 70 30" width="45" height="20" xmlns="http://www.w3.org/2000/svg">
+                                    <text x="0" y="22" fontSize="20" fontWeight="900" fill="#737373" fontFamily="Arial, Helvetica, sans-serif" letterSpacing="1.5">UPI</text>
+                                </svg>
+                                <svg viewBox="0 0 32 32" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M 4 2 L 4 30 L 18 16 Z" fill="#FF6B00" />
+                                    <path d="M 14 8 L 14 24 L 28 16 Z" fill="#0D9B4A" />
+                                </svg>
+                            </Paper>
+                        </Tooltip>
 
                         {/* Visa */}
-                        <div className="footer-pay-chip" title="Visa">
-                            <svg viewBox="0 0 48 16" width="42" height="16">
-                                <text x="0" y="14" fontSize="14" fontWeight="900" fill="#1a1f71" fontFamily="Arial" letterSpacing="-0.5">VISA</text>
-                            </svg>
-                        </div>
+                        <Tooltip label="Visa" withArrow>
+                            <Paper withBorder radius="md" bg="white" px={12} py={5} style={{ display: "flex", alignItems: "center", height: "32px" }}>
+                                <svg viewBox="0 0 48 16" width="42" height="16">
+                                    <text x="0" y="14" fontSize="14" fontWeight="900" fill="#1a1f71" fontFamily="Arial" letterSpacing="-0.5">VISA</text>
+                                </svg>
+                            </Paper>
+                        </Tooltip>
 
                         {/* Mastercard */}
-                        <div className="footer-pay-chip footer-pay-chip--mc" title="Mastercard">
-                            <svg viewBox="0 0 38 24" width="38" height="24">
-                                <circle cx="14" cy="12" r="10" fill="#eb001b"/>
-                                <circle cx="24" cy="12" r="10" fill="#f79e1b"/>
-                                <path d="M19 5.3a10 10 0 0 1 0 13.4A10 10 0 0 1 19 5.3z" fill="#ff5f00"/>
-                            </svg>
-                        </div>
+                        <Tooltip label="Mastercard" withArrow>
+                            <Paper withBorder radius="md" bg="white" px={8} py={5} style={{ display: "flex", alignItems: "center", height: "32px" }}>
+                                <svg viewBox="0 0 38 24" width="38" height="24">
+                                    <circle cx="14" cy="12" r="10" fill="#eb001b" />
+                                    <circle cx="24" cy="12" r="10" fill="#f79e1b" />
+                                    <path d="M19 5.3a10 10 0 0 1 0 13.4A10 10 0 0 1 19 5.3z" fill="#ff5f00" />
+                                </svg>
+                            </Paper>
+                        </Tooltip>
 
                         {/* RuPay */}
-                        <div className="footer-pay-chip" title="RuPay">
-                            <svg viewBox="0 0 60 20" width="46" height="20">
-                                <text x="0" y="15" fontSize="13" fontWeight="800" fill="#016938" fontFamily="Arial">Ru</text>
-                                <text x="20" y="15" fontSize="13" fontWeight="800" fill="#e8692a" fontFamily="Arial">Pay</text>
-                            </svg>
-                        </div>
+                        <Tooltip label="RuPay" withArrow>
+                            <Paper withBorder radius="md" bg="white" px={8} py={5} style={{ display: "flex", alignItems: "center", height: "32px" }}>
+                                <svg viewBox="0 0 60 20" width="46" height="20">
+                                    <text x="0" y="15" fontSize="13" fontWeight="800" fill="#016938" fontFamily="Arial">Ru</text>
+                                    <text x="20" y="15" fontSize="13" fontWeight="800" fill="#e8692a" fontFamily="Arial">Pay</text>
+                                </svg>
+                            </Paper>
+                        </Tooltip>
 
                         {/* Net Banking */}
-                        <div className="footer-pay-chip" title="Net Banking" style={{ fontSize: "10px", fontWeight: 700, color: "#444", padding: "3px 7px" }}>
-                            Net Banking
-                        </div>
-                    </div>
+                        <Tooltip label="Net Banking" withArrow>
+                            <Paper withBorder radius="md" bg="white" px={10} py={5} style={{ display: "flex", alignItems: "center", height: "32px" }}>
+                                <Text size="xs" fw={700} c="dark">Net Banking</Text>
+                            </Paper>
+                        </Tooltip>
+                    </Group>
 
                     <span className="footer-slogan">Kindness Feeds Lives.</span>
                 </div>
