@@ -7,17 +7,29 @@ const Payment = require("../models/Payment");
 const Campaign = require("../models/Campaign");
 const { sendDonationThankYouEmail } = require("../config/email");
 
-if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-    console.error("[Payment] ❌ RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET are not set.");
-}
-const razorpay = new Razorpay({
-    key_id:    process.env.RAZORPAY_KEY_ID,
-    key_secret: process.env.RAZORPAY_KEY_SECRET,
-});
+// Lazily construct the Razorpay client. The SDK throws at construction if
+// `key_id` is missing, so building it at module load would crash the whole
+// server on boot when the env var is absent. We defer it to request time.
+let _razorpay = null;
+const getRazorpay = () => {
+    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
+        const err = new Error("Payment gateway is not configured.");
+        err.statusCode = 503;
+        throw err;
+    }
+    if (!_razorpay) {
+        _razorpay = new Razorpay({
+            key_id:     process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_KEY_SECRET,
+        });
+    }
+    return _razorpay;
+};
 
 // POST /api/payments/create-order
 const createOrder = async (req, res) => {
     try {
+        const razorpay = getRazorpay();
         const { donorName, email, phone, amount, campaignId, message, isAnonymous, panNumber, want80G } = req.body;
 
         // Validate required fields
@@ -85,7 +97,7 @@ const createOrder = async (req, res) => {
 
     } catch (error) {
         console.error("Create order error:", error.message);
-        return res.status(500).json({
+        return res.status(error.statusCode || 500).json({
             success: false,
             message: error.message || "Failed to create payment order.",
         });
