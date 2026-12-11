@@ -38,14 +38,18 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
     .split(",")
     .map((o) => o.trim())
     .filter(Boolean);
-if (!allowedOrigins.length) {
-    allowedOrigins.push("http://localhost:5173", "http://localhost:3000");
-}
+allowedOrigins.push("http://localhost:5173", "http://localhost:3000");
+
+// Also auto-allow this project's Vercel production + preview deployments.
+const isAllowedOrigin = (origin) =>
+    allowedOrigins.includes(origin) ||
+    /^https:\/\/sewaam-foundation-[a-z0-9-]+\.vercel\.app$/i.test(origin);
+
 app.use(cors({
     origin: (origin, cb) => {
-        // Allow same-origin / server-to-server (no Origin header) and listed origins.
-        if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
-        return cb(new Error("Not allowed by CORS"));
+        // Allow same-origin / server-to-server (no Origin header) and allowed origins.
+        if (!origin || isAllowedOrigin(origin)) return cb(null, true);
+        return cb(null, false);
     },
     credentials: true,
 }));
