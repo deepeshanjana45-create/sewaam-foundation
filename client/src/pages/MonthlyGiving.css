@@ -37,21 +37,6 @@
 }
 
 /* Eyebrow sticker badge */
-.mg-hero-eyebrow-badge {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    margin-bottom: 4px;
-}
-
-.mg-sticker-img {
-    height: 44px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.12));
-}
-
 /* ── Image-clipped heading ── */
 .mg-clip-heading {
     font-size: clamp(44px, 6vw, 80px);
@@ -75,43 +60,11 @@
 }
 
 /* Trust pills row */
-.mg-trust-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 4px;
-}
-
 .mg-trust-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: rgba(255,255,255,0.92);
-    border: 1.5px solid #c6e0be;
-    border-radius: 999px;
-    padding: 6px 18px 6px 6px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #1a5c10;
+    background: rgba(255,255,255,0.96);
+    border-color: #c6e0be !important;
     backdrop-filter: blur(4px);
-}
-
-.mg-pill-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #2d7a1f;
-    color: #ffffff;
-    border: 2.5px solid #1a5c10;
-}
-
-.mg-pill-icon svg {
-    width: 16px;
-    height: 16px;
+    box-shadow: 0 2px 8px rgba(26,72,16,0.06);
 }
 
 .mg-hero-title {
@@ -600,7 +553,7 @@
     font-weight: 700;
     color: #1e293b;
     text-align: center;
-    margin: 0 0 42px;
+    margin: 0 0 56px;
     letter-spacing: -0.02em;
 }
 

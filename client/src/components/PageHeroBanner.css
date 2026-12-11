@@ -32,13 +32,29 @@
 }
 
 .page-hero-title {
+    position: relative;
+    display: inline-block;
     margin: 0;
+    padding-bottom: 18px;
     font-family: 'DM Sans', 'Inter', sans-serif;
-    font-size: clamp(32px, 4.2vw, 48px);
+    font-size: clamp(34px, 4.6vw, 54px);
     font-weight: 800;
+    line-height: 1.1;
     color: #ffffff;
     letter-spacing: -0.5px;
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.page-hero-title::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 72px;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #7bc043, #f2b705);
 }
 
 @media (max-width: 960px) {

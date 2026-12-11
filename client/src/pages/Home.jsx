@@ -805,6 +805,7 @@ export default function Home() {
     const CART_PRESETS = [1000, 2000, 5000, 10000, 20000, 50000];
     const cartRef = useRef(null);
     const campaignsTrackRef = useRef(null);
+    const [campaignDotIdx, setCampaignDotIdx] = useState(0);
 
     const scrollCampaigns = (dir) => {
         const track = campaignsTrackRef.current;
@@ -825,6 +826,30 @@ export default function Home() {
             } else {
                 track.scrollBy({ left: -step, behavior: "smooth" });
             }
+        }
+    };
+
+    useEffect(() => {
+        const track = campaignsTrackRef.current;
+        if (!track) return;
+        const onScroll = () => {
+            const firstCard = track.firstElementChild;
+            if (!firstCard) return;
+            const step = firstCard.getBoundingClientRect().width + 20;
+            const idx = Math.round(track.scrollLeft / step);
+            setCampaignDotIdx(Math.max(0, Math.min(idx, campaignList.length - 1)));
+        };
+        track.addEventListener("scroll", onScroll, { passive: true });
+        return () => track.removeEventListener("scroll", onScroll);
+    }, [campaignList.length]);
+
+    const scrollToCampaign = (i) => {
+        const track = campaignsTrackRef.current;
+        if (!track) return;
+        const card此地 = track.children[i];
+        const first = track.children[0];
+        if (card此地 && first) {
+            track.scrollTo({ left: card此地.offsetLeft - first.offsetLeft, behavior: "smooth" });
         }
     };
 
@@ -1173,6 +1198,18 @@ export default function Home() {
                                 <polyline points="12 5 19 12 12 19" />
                             </svg>
                         </button>
+                    </div>
+
+                    <div className="campaigns-dots">
+                        {campaignList.map((c, i) => (
+                            <button
+                                key={c._id || c.id || c.title || i}
+                                type="button"
+                                className={`campaigns-dot${i === campaignDotIdx ? " campaigns-dot--active" : ""}`}
+                                onClick={() => scrollToCampaign(i)}
+                                aria-label={`Go to campaign ${i + 1}`}
+                            />
+                        ))}
                     </div>
                 </div>
             </section>

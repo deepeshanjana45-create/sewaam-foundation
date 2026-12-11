@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { Anchor, Badge, Box, Group, Image, Modal, Paper, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
+import { IconAward, IconCheck, IconExternalLink, IconZoomIn } from "@tabler/icons-react";
 import "./CertificationsShowcase.css";
 
 const CERT_GROUPS = [
@@ -29,50 +31,41 @@ const TRUST_HIGHLIGHTS = [
 export default function CertificationsShowcase({ variant = "mint" }) {
     const [selectedCert, setSelectedCert] = useState(null);
 
-    useEffect(() => {
-        if (!selectedCert) return;
-        document.body.style.overflow = "hidden";
-        const onKeyDown = (e) => {
-            if (e.key === "Escape") setSelectedCert(null);
-        };
-        window.addEventListener("keydown", onKeyDown);
-        return () => {
-            window.removeEventListener("keydown", onKeyDown);
-            document.body.style.overflow = "";
-        };
-    }, [selectedCert]);
-
     return (
         <section className={`about-certs-section about-certs-section--${variant}`}>
             <div className="about-certs-container">
-                <div className="about-certs-header">
-                    <div className="about-certs-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <circle cx="12" cy="8" r="6" />
-                            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-                        </svg>
-                        <span>Our Certifications &amp; Approvals</span>
-                    </div>
-                    <h2 className="about-certs-title">
+                <Stack align="center" gap="sm" maw={660} mx="auto" mb={42}>
+                    <Badge
+                        variant="light"
+                        color="orange"
+                        size="lg"
+                        radius="sm"
+                        leftSection={<IconAward size={16} />}
+                        styles={{ label: { textTransform: "none", fontWeight: 700 } }}
+                    >
+                        Our Certifications &amp; Approvals
+                    </Badge>
+                    <Title order={2} ta="center" fw={800} lh={1.2} fz={{ base: 28, md: 40 }} style={{ letterSpacing: "-0.5px", color: "#1c1917" }}>
                         Official Recognition &amp;
                         <br />
                         Government Certificates
-                    </h2>
-                    <p className="about-certs-subtitle">
+                    </Title>
+                    <Text ta="center" fz={15} c="dimmed" lh={1.6}>
                         Sewaam Foundation is legally registered, compliant, and verified for transparent donations and 80G tax exemption.
-                    </p>
-                </div>
+                    </Text>
+                </Stack>
 
-                <div className="about-certs-grid">
+                <SimpleGrid cols={{ base: 1, md: 2 }} spacing={28} mb={32}>
                     {CERT_GROUPS.map((group) => (
-                        <div key={group.id} className="about-certs-card">
-                            <div className="about-certs-card-top">
+                        <Paper key={group.id} radius="lg" withBorder shadow="sm" style={{ overflow: "hidden", display: "flex", flexDirection: "column" }}>
+                            <Group justify="space-around" gap={8} px="md" py={10} style={{ background: "#f6fbf4", borderBottom: "1px solid #e0f0d8" }}>
                                 {group.certs.map((certName) => (
-                                    <span key={certName} className="about-certs-top-tag">{certName}</span>
+                                    <Text key={certName} fz={12} fw={700} c="green.9" style={{ letterSpacing: "0.2px" }}>{certName}</Text>
                                 ))}
-                            </div>
+                            </Group>
 
-                            <button
+                            <Box
+                                component="button"
                                 type="button"
                                 className="about-certs-media-btn"
                                 onClick={() => setSelectedCert(group)}
@@ -86,76 +79,55 @@ export default function CertificationsShowcase({ variant = "mint" }) {
                                 />
                                 <span className="about-certs-hover">
                                     <span className="about-certs-hover-pill">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                            <circle cx="11" cy="11" r="8" />
-                                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                                            <line x1="11" y1="8" x2="11" y2="14" />
-                                            <line x1="8" y1="11" x2="14" y2="11" />
-                                        </svg>
+                                        <IconZoomIn size={16} stroke={2.4} />
                                         <span>Inspect Document</span>
                                     </span>
                                 </span>
-                            </button>
-                        </div>
+                            </Box>
+                        </Paper>
                     ))}
-                </div>
+                </SimpleGrid>
 
-                <div className="about-certs-trust-strip">
+                <Group justify="center" gap="sm">
                     {TRUST_HIGHLIGHTS.map((item) => (
-                        <div key={item} className="about-certs-trust-pill">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <polyline points="20 6 9 17 4 12" />
-                            </svg>
-                            <span>{item}</span>
-                        </div>
+                        <Paper key={item} radius="xl" px="md" py={8} withBorder style={{ background: "rgba(255,255,255,0.85)", borderColor: "rgba(21,128,61,0.18)" }}>
+                            <Group gap={8} wrap="nowrap">
+                                <ThemeIcon size={20} radius="xl" color="green" variant="transparent">
+                                    <IconCheck size={16} stroke={3} />
+                                </ThemeIcon>
+                                <Text fz={13} fw={700} c="#166534">{item}</Text>
+                            </Group>
+                        </Paper>
                     ))}
-                </div>
+                </Group>
             </div>
 
-            {selectedCert && (
-                <div
-                    className="about-certs-lightbox"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={selectedCert.label}
-                    onClick={() => setSelectedCert(null)}
-                >
-                    <div className="about-certs-dialog" onClick={(e) => e.stopPropagation()}>
-                        <div className="about-certs-dialog-head">
-                            <div>
-                                <h3>{selectedCert.label}</h3>
-                                <div className="about-certs-dialog-tags">
-                                    {selectedCert.certs.map((tag) => (
-                                        <span key={tag}>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <button
-                                type="button"
-                                className="about-certs-close"
-                                onClick={() => setSelectedCert(null)}
-                                aria-label="Close certificate preview"
-                            >
-                                ✕
-                            </button>
-                        </div>
-
-                        <div className="about-certs-dialog-body">
-                            <img src={selectedCert.image} alt={selectedCert.label} />
-                        </div>
-
-                        <div className="about-certs-dialog-foot">
-                            <a
-                                href={selectedCert.image}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Open in new tab ↗
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <Modal
+                opened={!!selectedCert}
+                onClose={() => setSelectedCert(null)}
+                size="xl"
+                radius="lg"
+                centered
+                title={
+                    <Group gap="xs">
+                        <Text fw={700} fz={18} c="#111827">{selectedCert?.label}</Text>
+                        {selectedCert?.certs.map((tag) => (
+                            <Badge key={tag} variant="light" color="green" radius="sm" styles={{ label: { textTransform: "none" } }}>{tag}</Badge>
+                        ))}
+                    </Group>
+                }
+            >
+                {selectedCert && (
+                    <Stack gap="sm">
+                        <Image src={selectedCert.image} alt={selectedCert.label} radius="md" fit="contain" />
+                        <Anchor href={selectedCert.image} target="_blank" rel="noopener noreferrer" fz={13} fw={600} c="green.8">
+                            <Group gap={4} component="span">
+                                Open in new tab <IconExternalLink size={14} />
+                            </Group>
+                        </Anchor>
+                    </Stack>
+                )}
+            </Modal>
         </section>
     );
 }

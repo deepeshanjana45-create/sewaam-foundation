@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Badge, Paper, SimpleGrid, Stack, Text, ThemeIcon, Title } from "@mantine/core";
-import { IconReceipt2, IconShieldLock, IconBellRinging, IconBuildingBank } from "@tabler/icons-react";
+import { Badge, Center, Divider, Group, Paper, SimpleGrid, Text, ThemeIcon, Title } from "@mantine/core";
+import { IconReceipt2, IconShieldLock, IconBellRinging, IconBuildingBank, IconPlayerPause, IconAward, IconDatabase } from "@tabler/icons-react";
 import { getCampaigns, createOrder, verifyPayment, recordLocalDonation } from "../services/api";
 import CtaBanner from "../components/CtaBanner";
 import "./MonthlyGiving.css";
 
 const PRESET_AMOUNTS = [500, 1000, 2000, 5000];
+
+const TRUST_PILLS = [
+    { icon: IconPlayerPause, label: "Pause Anytime" },
+    { icon: IconAward, label: "Annual 80G Certificate" },
+    { icon: IconDatabase, label: "Zero Hidden Fees" },
+];
 
 const sampleCampaigns = [
     { _id: "elders-shelter",   title: "Meals for Elders & Hungry Families" },
@@ -24,24 +30,52 @@ const pillars = [
 
 const WHY_DONATE_CARDS = [
     {
+        num: "01",
         icon: IconReceipt2,
         title: "80G Tax Benefits",
         desc: "Receive an instant tax-deductible receipt for every donation.",
+        accent: "#218a4a",
+        iconBg: "#e6f6ec",
+        iconColor: "#2f9e57",
+        cardBg: "#f3faf6",
+        cardBorder: "#d7f0e2",
+        divider: "#8fd4a8",
     },
     {
+        num: "02",
         icon: IconShieldLock,
         title: "Secure Payment Gateways",
-        desc: "Bank-grade encryption via Razorpay — UPI, cards & net banking.",
+        desc: "Bank-grade encryption via Razorpay \u2014 UPI, cards & net banking.",
+        accent: "#e07a2f",
+        iconBg: "#fff1e6",
+        iconColor: "#ef8b3a",
+        cardBg: "#fff8f3",
+        cardBorder: "#ffe4d0",
+        divider: "#f5c29a",
     },
     {
+        num: "03",
         icon: IconBellRinging,
         title: "Regular Donor Updates",
         desc: "Timely impact reports showing exactly where your support goes.",
+        accent: "#5b6ee1",
+        iconBg: "#eef0ff",
+        iconColor: "#6d7ef0",
+        cardBg: "#f6f7ff",
+        cardBorder: "#e0e4fb",
+        divider: "#c5cdf5",
     },
     {
+        num: "04",
         icon: IconBuildingBank,
         title: "Verified NGO Transparency",
         desc: "A registered NGO with fully audited, accountable finances.",
+        accent: "#0f9b8e",
+        iconBg: "#e4f7f4",
+        iconColor: "#14b8a6",
+        cardBg: "#f2fbf9",
+        cardBorder: "#cdeee9",
+        divider: "#8fd9cf",
     },
 ];
 
@@ -193,15 +227,6 @@ export default function MonthlyGiving() {
                 {/* ── LEFT ── */}
                 <div className="mg-hero-left">
 
-                    {/* Eyebrow sticker badge */}
-                    <div className="mg-hero-eyebrow-badge">
-                        <img
-                            src="/images/sewaam_foundation_logo_dark_text_transparent.png"
-                            alt="Sewaam Foundation"
-                            className="mg-sticker-img"
-                        />
-                    </div>
-
                     {/* Big image-clipped text */}
                     <h1 className="mg-clip-heading">
                         Give Once.<br />
@@ -214,35 +239,27 @@ export default function MonthlyGiving() {
                     </p>
 
                     {/* Trust pills */}
-                    <div className="mg-trust-pills">
-                        <span className="mg-trust-pill">
-                            <span className="mg-pill-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
-                                </svg>
-                            </span>
-                            Pause Anytime
-                        </span>
-                        <span className="mg-trust-pill">
-                            <span className="mg-pill-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <circle cx="12" cy="8" r="6"/>
-                                    <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
-                                </svg>
-                            </span>
-                            Annual 80G Certificate
-                        </span>
-                        <span className="mg-trust-pill">
-                            <span className="mg-pill-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <ellipse cx="12" cy="6" rx="8" ry="3"/>
-                                    <path d="M4 6v4c0 1.657 3.582 3 8 3s8-1.343 8-3V6"/>
-                                    <path d="M4 10v4c0 1.657 3.582 3 8 3s8-1.343 8-3v-4"/>
-                                </svg>
-                            </span>
-                            Zero Hidden Fees
-                        </span>
-                    </div>
+                    <Group gap="sm" mt={4}>
+                        {TRUST_PILLS.map(({ icon: PillIcon, label }) => (
+                            <Paper
+                                key={label}
+                                radius="xl"
+                                px="lg"
+                                py={6}
+                                withBorder
+                                className="mg-trust-pill"
+                            >
+                                <Group gap={10} wrap="nowrap">
+                                    <ThemeIcon size={32} radius="xl" color="green" variant="filled">
+                                        <PillIcon size={16} />
+                                    </ThemeIcon>
+                                    <Text fw={700} fz={13.5} c="green.9">
+                                        {label}
+                                    </Text>
+                                </Group>
+                            </Paper>
+                        ))}
+                    </Group>
                 </div>
 
                 {/* ── RIGHT: Form Card ── */}
@@ -356,55 +373,65 @@ export default function MonthlyGiving() {
             {/* ══ WHY DONATE TO SEWAAM FOUNDATION ══ */}
             <section className="mg-why-donate-section">
                 <div className="mg-container">
-                    <Badge
-                        variant="light"
-                        color="green"
-                        size="lg"
-                        radius="xl"
-                        mb="md"
-                        styles={{ root: { textTransform: "uppercase", letterSpacing: "1.4px", fontWeight: 700 } }}
-                    >
-                        Our Promise
-                    </Badge>
+                    <Center mb="md">
+                        <Badge
+                            variant="light"
+                            color="green"
+                            size="lg"
+                            radius="xl"
+                            styles={{ root: { textTransform: "uppercase", letterSpacing: "1.4px", fontWeight: 700 } }}
+                        >
+                            Our Promise
+                        </Badge>
+                    </Center>
                     <Title
                         order={2}
                         className="mg-why-donate-title"
                         ta="center"
+                        style={{ marginBottom: 48 }}
                     >
                         Why Donate to Sewaam Foundation
                     </Title>
                     <SimpleGrid
-                        cols={{ base: 1, xs: 2, md: 4 }}
-                        spacing="lg"
+                        cols={{ base: 2, md: 4 }}
+                        spacing={{ base: "md", md: "xl" }}
                         className="mg-why-donate-grid"
                     >
-                        {WHY_DONATE_CARDS.map(({ icon: Icon, title, desc }) => (
-                            <Paper
-                                key={title}
-                                className="mg-why-donate-card"
-                                radius="lg"
-                                p="xl"
-                                withBorder
-                            >
-                                <ThemeIcon
-                                    size={72}
+                        {WHY_DONATE_CARDS.map((card) => {
+                            const CardIcon = card.icon;
+                            return (
+                                <Paper
+                                    key={card.title}
                                     radius="xl"
-                                    variant="gradient"
-                                    gradient={{ from: "green.6", to: "teal.5", deg: 135 }}
-                                    className="mg-wd-icon"
+                                    p={{ base: 16, md: "xl" }}
+                                    h="100%"
+                                    style={{
+                                        background: card.cardBg,
+                                        border: `1px solid ${card.cardBorder}`,
+                                        textAlign: "center",
+                                    }}
                                 >
-                                    <Icon size={34} stroke={1.7} />
-                                </ThemeIcon>
-                                <Stack gap={6} align="center">
-                                    <Text fw={700} size="md" c="dark.8" ta="center" style={{ lineHeight: 1.35 }}>
-                                        {title}
+                                    <Center mb={{ base: 10, md: 16 }}>
+                                        <ThemeIcon
+                                            size={{ base: 48, md: 64 }}
+                                            radius="xl"
+                                            variant="transparent"
+                                            style={{ background: card.iconBg, color: card.iconColor }}
+                                        >
+                                            <CardIcon size={26} />
+                                        </ThemeIcon>
+                                    </Center>
+                                    <Text fz={13} fw={800} c={card.accent} mb={{ base: 4, md: 8 }}>{card.num}</Text>
+                                    <Text fw={800} fz={{ base: 14, md: 16 }} c="#172033" lh={1.35} mb={{ base: 6, md: 10 }}>
+                                        {card.title}
                                     </Text>
-                                    <Text size="sm" c="dimmed" ta="center" style={{ lineHeight: 1.5 }}>
-                                        {desc}
+                                    <Divider color={card.divider} size={2} w={36} mx="auto" mb={{ base: 8, md: 12 }} />
+                                    <Text size="sm" c="#5c6775" lh={1.55} visibleFrom="sm">
+                                        {card.desc}
                                     </Text>
-                                </Stack>
-                            </Paper>
-                        ))}
+                                </Paper>
+                            );
+                        })}
                     </SimpleGrid>
                 </div>
             </section>
